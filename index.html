@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Isla del Tesoro: descargar</title>
+<meta name="description" content="Batallas de barcos piratas en 2D, solo o en línea con tus amigos. Descarga gratis para Android y Windows.">
+<meta property="og:title" content="La Isla del Tesoro">
+<meta property="og:description" content="Batallas de barcos piratas en 2D. Descarga para Android y Windows.">
+<link rel="icon" href="barco-pirata.png">
+<style>
+:root { --mar:#abe3f5; --tinta:#3b2414; --papel:#fff6e2; --madera:#a5602c; --rojo:#b3322a; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--mar); color:var(--tinta); font:1.0625rem/1.55 system-ui,"Segoe UI",sans-serif; }
+main { max-width:52rem; margin:0 auto; padding:clamp(2rem,6vw,4rem) 1rem 3rem; }
+h1 { font:700 clamp(2.4rem,8vw,4.2rem)/1.05 Georgia,"Times New Roman",serif; margin:0 0 .75rem; text-wrap:balance; }
+h2 { font:700 1.5rem/1.2 Georgia,"Times New Roman",serif; margin:0; }
+p { margin:0; max-width:62ch; }
+#aviso { margin-top:1.5rem; font-weight:600; }
+.versiones { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:1rem; margin:1rem 0 3rem; }
+.version { background:var(--papel); border:3px solid var(--madera); border-radius:12px; padding:1.25rem; display:grid; grid-template-columns:auto 1fr; gap:.25rem 1rem; align-content:start; grid-template-rows:auto 1fr; }
+.version img { grid-row:span 2; width:56px; height:auto; }
+.version .boton { grid-column:1/-1; margin-top:1rem; }
+.boton { display:block; text-align:center; padding:.85rem 1rem; border-radius:8px; border:2px solid var(--rojo); color:var(--rojo); font-weight:700; text-decoration:none; }
+.boton:hover { background:#f6dfcf; }
+.detectada { border-color:var(--rojo); order:-1; }
+.detectada .boton { background:var(--rojo); color:#fff; }
+.detectada .boton:hover { background:#8f241d; }
+a:focus-visible, summary:focus-visible { outline:3px solid var(--tinta); outline-offset:3px; }
+details { border-top:2px solid #6fb4cc; padding:1rem 0; }
+summary { cursor:pointer; font-weight:700; }
+ol { margin:.75rem 0 0; padding-left:1.4rem; max-width:62ch; }
+li { margin-bottom:.4rem; }
+details p { margin-top:.75rem; }
+footer { border-top:2px solid #6fb4cc; padding-top:1rem; font-size:.95rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>La Isla del Tesoro</h1>
+<p>Hunde barcos, conquista fuertes y desentierra tesoros, solo o en línea con tus amigos.</p>
+<p id="aviso">Elige la versión para tu dispositivo.</p>
+
+<div class="versiones">
+  <section class="version" id="android">
+    <img src="barco-pirata.png" alt="">
+    <h2>Android</h2>
+    <p>Android 8.0 o posterior, 64 bits. 47&nbsp;MB.</p>
+    <a class="boton" href="https://github.com/contfastenterprise/isla-del-tesoro-descargas/releases/latest/download/IslaDelTesoro.apk">Descargar para Android</a>
+  </section>
+  <section class="version" id="windows">
+    <img src="barco-claro.png" alt="">
+    <h2>Windows</h2>
+    <p>Windows 10 u 11, 64 bits. 60&nbsp;MB.</p>
+    <a class="boton" href="https://github.com/contfastenterprise/isla-del-tesoro-descargas/releases/latest/download/IslaDelTesoro-Windows.zip">Descargar para Windows</a>
+  </section>
+</div>
+
+<details id="ayuda-android">
+  <summary>Cómo instalarlo en Android</summary>
+  <ol>
+    <li>Abre el archivo descargado, <b>IslaDelTesoro.apk</b>.</li>
+    <li>Si Android lo pide, permite al navegador instalar aplicaciones de orígenes desconocidos.</li>
+    <li>Pulsa <b>Instalar</b>.</li>
+  </ol>
+  <p>Play Protect puede mostrar un aviso porque el juego no viene de Google Play. El permiso de micrófono es para el chat de voz.</p>
+</details>
+<details id="ayuda-windows">
+  <summary>Cómo instalarlo en Windows</summary>
+  <ol>
+    <li>Haz clic derecho en el ZIP descargado y elige <b>Extraer todo</b>.</li>
+    <li>Abre la carpeta extraída y ejecuta <b>IslaDelTesoro.exe</b>.</li>
+  </ol>
+  <p>Windows puede mostrar un aviso porque el juego no está firmado. Para abrirlo, pulsa <b>Más información</b> y después <b>Ejecutar de todas formas</b>.</p>
+</details>
+<details>
+  <summary>Cómo jugar con amigos</summary>
+  <p>Uno crea una partida <b>En línea</b> y comparte el código de 6 letras. Los demás pulsan <b>Unirse a partida</b> y lo escriben. Hasta 8 jugadores, todos con la misma versión del juego.</p>
+</details>
+
+<footer>Versión 1.6.0. Gráficos de Kenney; música de Eldritch Grim y TAD. Todo CC0.</footer>
+</main>
+<script>
+(function () {
+  var ua = navigator.userAgent, aviso = document.getElementById('aviso');
+  // El iPad se presenta como un Mac, pero con pantalla táctil.
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var id = /Android/.test(ua) ? 'android' : /Windows NT/.test(ua) ? 'windows' : null;
+  if (id) {
+    document.getElementById(id).classList.add('detectada');
+    document.getElementById('ayuda-' + id).open = true;
+    aviso.textContent = id === 'android'
+      ? 'Parece que usas Android. Te recomendamos esta versión:'
+      : 'Parece que usas Windows. Te recomendamos esta versión:';
+  } else if (ios || /Macintosh|Linux|CrOS/.test(ua)) {
+    aviso.textContent = 'El juego no está disponible para tu dispositivo. Puedes descargarlo para jugar en otro:';
+  }
+})();
+</script>
+</body>
+</html>
